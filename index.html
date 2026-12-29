@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitor Hugo Angelozi</title>
+<meta name="description" content="Desenvolvedor back-end em Campo Grande, MS. Laravel, Python e agentes de IA.">
+<style>
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Cores: arara-azul e ipê-amarelo. Cada projeto traz a própria paleta. */
+:root{color-scheme:light;--ipe:#ffcb14;--arara:#1c3ad1;--noite:#0b1550;--papel:#fff;--ink:#0b1550;--soft:#46507f;--line:#d5d9ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--papel);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px}
+ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(56px,8vw,108px) max(5vw,18px)}
+.in{max-width:1200px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 17px/1 "Instrument Sans",sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn.full{background:var(--b,var(--noite));border-color:var(--b,var(--noite));color:var(--t,#fff)}
+.btn:hover{text-decoration:underline}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+:focus-visible{outline:3px solid var(--arara);outline-offset:3px}
+.azul :focus-visible,.fim :focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--ipe);padding:0 max(5vw,18px)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+.top b{font:800 20px/1 Gabarito,sans-serif;white-space:nowrap}
+.top b a{text-decoration:none}
+.idioma{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;padding:0;border:0;background:none;cursor:pointer}
+.idioma svg{display:block;width:32px;height:22px;border-radius:4px;box-shadow:0 0 0 1.5px var(--noite)}
+.idioma:hover svg{box-shadow:0 0 0 3px var(--noite)}
+.idioma .br,:root[lang=en] .idioma .us{display:none}
+:root[lang=en] .idioma .br{display:block}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;padding:12px 10px;text-decoration:none;font-weight:500}
+.top nav a:hover{text-decoration:underline}
+@media(max-width:560px){.top b span{display:none}.top nav{gap:0}.top nav a{padding:12px 5px;font-size:15px}.top .in{gap:6px}}
+</style>
+<header class="top"><div class="in">
+  <b><a href="#inicio">Vitor<span> Hugo Angelozi</span></a></b>
+  <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a></nav>
+  <button class="idioma" id="idioma" type="button" aria-label="View in English" title="View in English">
+    <svg class="us" viewBox="0 0 38 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h38v26H0z" fill="#c8213b"/><path d="M0 3h38M0 7h38M0 11h38M0 15h38M0 19h38M0 23h38" stroke="#fff" stroke-width="2"/><path d="M0 0h17v14H0z" fill="#28407f"/><path d="M2.5 2.8h12.1M2.5 7h12.1M2.5 11.2h12.1M4.5 4.9h8.1M4.5 9.1h8.1" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0 4"/></svg>
+    <svg class="br" viewBox="0 0 38 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h38v26H0z" fill="#009739"/><path d="M19 3L35 13 19 23 3 13Z" fill="#fedd00"/><circle cx="19" cy="13" r="5.6" fill="#012169"/><path d="M13.8 11.8q6-.8 10.2 3.4" fill="none" stroke="#fff" stroke-width="1.3"/></svg>
+  </button>
+</div></header>
+
+<main>
+<style>
+.hero{background:var(--ipe);padding:0 max(5vw,18px);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 28px;align-items:end;min-height:min(780px,calc(100vh - 64px))}
+.hero .txt{align-self:center;padding:36px 0 56px}
+.hero h1{font-size:clamp(42px,6.3vw,82px);font-weight:800;line-height:.96;letter-spacing:-.03em}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:20px;max-width:34em}
+.ave{align-self:end;width:118%;margin-bottom:-4px}
+.ave svg{display:block;width:100%;height:auto;overflow:visible}
+.fala{position:relative;margin-top:30px;background:#fff;border-radius:18px;padding:20px 22px;max-width:560px}
+.fala::after{content:"";position:absolute;right:-25px;top:34px;border:13px solid transparent;border-left-color:#fff;border-top-color:#fff}
+#resp{min-height:5.4em}
+#resp p+p{margin-top:8px}
+#resp .tool{font-size:15px;color:var(--soft)}
+#resp code{font:600 14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--arara)}
+#resp .acts{margin-top:12px}#resp .btn{min-height:44px;padding:0 16px;font-size:16px}
+.perg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:580px}
+.perg button{min-height:44px;padding:8px 15px;border:2px solid var(--noite);border-radius:22px;background:none;color:var(--noite);font:600 16px/1.2 "Instrument Sans",sans-serif;cursor:pointer}
+.perg button:hover{background:#ffe07a}
+.perg button[aria-pressed=true]{background:var(--noite);color:var(--ipe)}
+.nota{font-size:14.5px;line-height:1.45;margin-top:14px;max-width:560px}
+.bico{transform-origin:253px 312px;transform:rotate(8deg)}
+.falando .bico{animation:bico .24s ease-in-out 6 alternate}
+@keyframes bico{to{transform:rotate(-10deg)}}
+.palpebra{transform-origin:338px 168px;transform:scaleY(0);animation:pisca 5.5s infinite}
+@keyframes pisca{0%,95%,100%{transform:scaleY(0)}97.5%{transform:scaleY(1)}}
+@media(max-width:820px){
+ .hero .in{grid-template-columns:minmax(0,1fr);min-height:0}
+ .hero .txt{padding:28px 0 0}
+ .ave{width:min(92%,440px);margin:18px -8vw -4px auto}
+ .fala::after{right:64px;top:auto;bottom:-25px;border-color:transparent;border-top-color:#fff;border-right-color:#fff}
+ .perg{order:-1}
+ .perg button{padding:8px 11px;font-size:15px}
+ .hero .txt{display:flex;flex-direction:column}
+ .hero h1{order:-3}.hero .lead{order:-2}.nota{order:-1}
+}
+</style>
+<section class="hero" id="inicio"><div class="in">
+  <div class="txt">
+    <h1>Vitor Hugo Angelozi</h1>
+    <p class="lead">Desenvolvedor back-end em Campo Grande, MS. Construo sistemas em Laravel e Python, coloco no ar e agora desenvolvo agentes de IA que trabalham dentro deles.</p>
+    <div class="fala"><div id="resp" aria-live="polite">
+      <p>Oi! Eu respondo pelo Vitor. Escolha uma pergunta aqui embaixo.</p>
+      <p class="tool">Só sei usar quatro ferramentas, mas uso direitinho.</p>
+    </div></div>
+    <div class="perg" id="perg" role="group" aria-label="Perguntas para a arara"></div>
+    <p class="nota">A arara não é uma IA: ela escolhe entre respostas prontas. É a mesma regra do meu agente de verdade, que só pode usar <a href="#agente">ferramentas de uma lista fechada</a>.</p>
+  </div>
+  <div class="ave" id="ave">
+    <svg viewBox="50 30 600 630" role="img" aria-label="Ilustração de uma arara-azul de perfil, olhando para o texto">
+      <defs>
+        <clipPath id="c"><path d="M246 118C292 46 432 34 506 118C572 194 556 292 588 380C618 462 668 560 690 670L236 670C246 570 284 500 268 432C264 416 250 410 234 402C234 380 257 345 256 306C248 226 230 172 246 118Z"/></clipPath>
+        <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f55f0"/><stop offset="1" stop-color="#1c35c4"/></linearGradient>
+      </defs>
+      <g clip-path="url(#c)">
+        <rect x="150" y="20" width="560" height="660" fill="url(#b)"/>
+        <!-- sombra do lado oposto à luz -->
+        <path d="M520 60C500 200 470 280 420 340C360 410 330 520 340 690H720V60Z" fill="#1529a3"/>
+        <!-- penas do pescoço -->
+        <g fill="none" stroke="#5c7bff" stroke-width="5" stroke-linecap="round">
+          <path d="M306 330q16 20 34 4"/><path d="M352 352q16 20 34 4"/><path d="M308 392q16 20 34 4"/><path d="M400 312q16 20 34 4"/><path d="M296 456q16 20 34 4"/><path d="M284 524q16 20 34 4"/><path d="M276 592q16 20 34 4"/><path d="M400 120q18 12 32-4"/><path d="M448 170q18 14 32-2"/><path d="M420 232q18 14 32-2"/>
+        </g>
+        <!-- asa -->
+        <path d="M600 330C500 360 400 440 372 560C360 610 362 650 366 690H720V330Z" fill="#0f1f86"/>
+        <path d="M600 330C500 360 400 440 372 560C410 520 440 540 446 570C462 510 500 500 520 530C530 470 570 450 600 470L720 560V300Z" fill="#2a4be6"/>
+        <path d="M372 560C360 610 362 650 366 690H452C440 640 440 600 446 570C440 540 410 520 372 560Z" fill="#2443da"/>
+        <path d="M446 570C440 600 440 640 452 690H540C520 630 516 570 520 530C500 500 462 510 446 570Z" fill="#1c37c6"/>
+        <path d="M520 530C516 570 520 630 540 690H700L600 470C570 450 530 470 520 530Z" fill="#1730ae"/>
+        <g fill="none" stroke="#0b1550" stroke-width="3" opacity=".5"><path d="M404 556C396 600 400 650 408 690"/><path d="M482 540C476 600 484 650 496 690"/><path d="M560 500C556 580 576 640 600 690"/></g>
+      </g>
+      <!-- pele amarela na base do bico -->
+      <path d="M250 296C284 308 298 342 290 372C284 391 264 399 236 399Z" fill="#ffcb14"/>
+      <!-- bico de baixo: encosta no de cima só no canto da boca -->
+      <g class="bico"><path d="M253 312C214 312 172 332 150 364C164 398 206 419 247 407C265 382 268 342 253 312Z" fill="#0b1235"/><path d="M168 362C184 344 204 334 226 330" fill="none" stroke="#3a4680" stroke-width="5" stroke-linecap="round"/></g>
+      <!-- bico de cima -->
+      <path d="M250 122C166 98 88 158 72 252C62 324 82 388 116 420C118 366 142 324 188 306C210 298 234 300 253 311C263 250 263 186 250 122Z" fill="#1b2457"/>
+      <path d="M250 122C166 98 88 158 72 252C68 284 70 316 76 342C82 250 140 160 253 136Z" fill="#46538f"/>
+      <ellipse cx="216" cy="166" rx="9" ry="6" fill="#0b1235" transform="rotate(-24 216 166)"/>
+      <!-- olho -->
+      <circle cx="338" cy="204" r="38" fill="#ffcb14"/>
+      <circle cx="338" cy="204" r="25" fill="#0b1235"/>
+      <g id="pupila"><circle cx="329" cy="195" r="7" fill="#fff"/></g>
+      <circle class="palpebra" cx="338" cy="204" r="38" fill="#2f55f0"/>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.intro{padding-bottom:clamp(32px,4vw,52px)}
+.intro p{margin-top:16px;font-size:19px}
+.grao{background:#f6f1ea;color:#3b2720;--b:#3b2720}
+.dois{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dois h2+p{margin-top:18px}
+.dois p+p{margin-top:14px}
+.usa{margin-top:22px!important;font-weight:600}
+.grao .shots{position:relative;padding-bottom:13%}
+.grao .shots img{border-radius:12px;border:1px solid #ddd0c2}
+.grao .shots .b{position:absolute;right:-2%;bottom:0;width:46%;box-shadow:0 14px 30px #3b272033}
+.itens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;margin-top:clamp(36px,5vw,60px)}
+.itens p{margin-top:6px;font-size:16.5px;line-height:1.5}
+@media(max-width:820px){.dois{grid-template-columns:minmax(0,1fr)}.itens{grid-template-columns:repeat(2,minmax(0,1fr))}.grao .shots .b{right:0}}
+@media(max-width:480px){.itens{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section class="band intro" id="projetos"><div class="in">
+  <h2>Projetos que dá pra abrir e testar</h2>
+  <p>Produtos que criei do zero, do banco de dados ao servidor. Os links levam ao site no ar ou ao código.</p>
+</div></section>
+
+<section class="band grao" id="grao"><div class="in">
+  <div class="dois">
+    <div>
+      <h2>Grão</h2>
+      <p>Plataforma gratuita para organizar e cronometrar os estudos. Comecei porque queria ter num lugar só o que me faltava na hora de estudar, e ela cresceu conforme eu usava.</p>
+      <p>É multi-tenant, roda em um servidor Linux que eu mesmo administro e dá pra conhecer as telas antes de criar conta.</p>
+      <p class="usa">Laravel, PHP, Linux</p>
+      <div class="acts"><a class="btn full" href="https://graoestudos.com.br">Abrir o Grão</a><a class="btn" href="https://graoestudos.com.br/degraus">Jogar Degraus</a></div>
+    </div>
+    <div class="shots">
+      <img src="img/grao-hoje.jpg" width="1372" height="868" alt="Tela inicial do Grão, com cronômetro, meta do dia e mapa anual de estudos">
+      <img class="b" src="img/grao-degraus.jpg" width="860" height="420" alt="Tela do jogo Degraus, com a conta 7 mais 5">
+    </div>
+  </div>
+  <div class="itens">
+    <div><h3>Cronômetro por matéria</h3><p>Soma o tempo do dia, da semana, do mês e do ano, com meta diária.</p></div>
+    <div><h3>Mapa anual</h3><p>Cada dia do ano é um quadrado, mais escuro quanto mais você estudou.</p></div>
+    <div><h3>Cronograma</h3><p>A semana inteira planejada por horário, junto das datas importantes.</p></div>
+    <div><h3>Estante de livros</h3><p>Guarda a página em que você parou e a meta de leitura. A nota vai em grãos.</p></div>
+    <div><h3>Degraus</h3><p>Jogo de cálculo mental que fica mais difícil a cada acerto. Tem X1 contra outra pessoa.</p></div>
+    <div><h3>Mesas</h3><p>Salas virtuais para estudar junto e ver quem está estudando agora.</p></div>
+  </div>
+</div></section>
+
+<style>
+.azul{background:var(--arara);color:#fff;--b:#fff;--t:#0b1550}
+.fluxo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px;margin-top:clamp(38px,5vw,60px)}
+.fluxo li{position:relative;background:#fff;color:var(--ink);border-radius:14px;padding:20px}
+.fluxo li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:34px;height:4px;margin-top:-2px;background:var(--ipe)}
+.fluxo li:nth-child(3){background:var(--ipe)}
+.fluxo p{font-size:16px;line-height:1.45;margin-top:8px}
+.volta{position:relative;height:52px;margin:0 11%;border:4px solid var(--ipe);border-top:0;border-radius:0 0 16px 16px}
+.volta span{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);background:var(--arara);padding:0 14px;font-weight:600;white-space:nowrap}
+.papo{background:var(--noite);border-radius:14px;padding:22px 24px;font-size:16.5px}
+.papo div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0}
+.papo div+div{border-top:1px solid #2b387f}
+.papo dt{color:#aab6f5}.papo dd{margin:0;overflow-wrap:anywhere}
+.papo dl{margin:0}.papo code{font:500 15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:820px){
+ .fluxo{grid-template-columns:minmax(0,1fr);gap:26px}
+ .fluxo li:not(:last-child)::after{left:32px;top:100%;width:4px;height:26px;margin:0}
+ .volta{height:auto;border:0;margin:16px 0 0}.volta span{position:static;transform:none;padding:0;white-space:normal}
+ .papo div{grid-template-columns:86px minmax(0,1fr)}
+}
+</style>
+<section class="band azul" id="agente"><div class="in">
+  <div class="dois">
+    <div>
+      <h2>Angelozi, o agente que cuida do servidor</h2>
+      <p>Pergunto em português e ele consulta a minha VPS por SSH. O modelo de linguagem roda no meu próprio computador, com Ollama.</p>
+      <p>Escrevi o ciclo do agente sem framework, para cada etapa ficar visível: o que a IA pediu, o que rodou e o que voltou.</p>
+      <p class="usa">Python, Ollama, Qwen3, SSH</p>
+      <div class="acts"><a class="btn full" href="https://github.com/VitorAngelozi/agente-infra">Ver o código</a></div>
+    </div>
+    <div class="papo"><dl>
+      <div><dt>Eu</dt><dd>Quanto de memória livre tem o servidor?</dd></div>
+      <div><dt>IA pediu</dt><dd><code>ver_memoria</code></dd></div>
+      <div><dt>Python rodou</dt><dd><code>free -h</code></dd></div>
+      <div><dt>Angelozi</dt><dd>O servidor tem 1.4 GiB de memória disponível.</dd></div>
+    </dl></div>
+  </div>
+  <ol class="fluxo" style="list-style:none;padding:0;margin-bottom:0">
+    <li><h3>Pergunta</h3><p>Chega em português, do jeito que eu falo.</p></li>
+    <li><h3>A IA escolhe</h3><p>Ela indica uma ferramenta da lista. Nunca escreve comandos.</p></li>
+    <li><h3>O Python confere</h3><p>Só roda o que está na lista. Antes de mudar algo no servidor, pede a minha confirmação.</p></li>
+    <li><h3>O servidor executa</h3><p>Com usuário próprio, sem acesso de administrador.</p></li>
+  </ol>
+  <div class="volta"><span>o resultado volta para a IA responder</span></div>
+</div></section>
+
+<style>
+.cod .dois{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.cx svg{display:block;width:100%;height:auto}
+.cx text{font-family:"Instrument Sans",sans-serif}
+@media(max-width:820px){.cod .dois{grid-template-columns:minmax(0,1fr)}.cod .cx{order:2}}
+</style>
+<section class="band cod" id="codado"><div class="in dois">
+  <div class="cx">
+    <svg viewBox="0 0 640 400" role="img" aria-label="Contêiner Docker aberto: dentro, o código do usuário; nas paredes, os limites de CPU, memória e tempo, sem acesso à rede">
+      <path d="M30 356H610" stroke="#d5d9ec" stroke-width="6" stroke-linecap="round"/>
+      <!-- contêiner -->
+      <path d="M60 86H580V350H60Z" fill="#1c3ad1"/>
+      <path d="M60 86L92 54H612L580 86Z" fill="#4f6cf2"/>
+      <path d="M580 86L612 54V318L580 350Z" fill="#1127a0"/>
+      <g fill="#1730b4"><path d="M74 100h10v236H74zM96 100h10v236H96zM534 100h10v236h-10zM556 100h10v236h-10z"/></g>
+      <path d="M122 104H518V332H122Z" fill="#0b1550"/>
+      <path d="M122 332L156 300H484L518 332Z" fill="#1a2768"/>
+      <!-- folha de código -->
+      <path d="M170 128H380V300H170Z" fill="#fff"/>
+      <text x="188" y="158" font-size="18" font-weight="600" fill="#46507f">solucao.py</text>
+      <g stroke-width="9" stroke-linecap="round"><path d="M190 182h60" stroke="#1c3ad1"/><path d="M264 182h66" stroke="#c3c9e6"/><path d="M212 206h110" stroke="#c3c9e6"/><path d="M212 230h42" stroke="#ffcb14"/><path d="M268 230h80" stroke="#c3c9e6"/><path d="M212 254h84" stroke="#c3c9e6"/><path d="M190 278h48" stroke="#1c3ad1"/></g>
+      <g fill="#fff" font-size="19" font-weight="600"><text x="402" y="158">CPU</text><text x="402" y="202">Memória</text><text x="402" y="246">Tempo</text></g>
+      <g fill="#1a2f8f"><path d="M402 166h96v9h-96zM402 210h96v9h-96zM402 254h96v9h-96z"/></g>
+      <g fill="#ffcb14"><path d="M402 166h58v9h-58zM402 210h40v9h-40zM402 254h70v9h-70z"/></g>
+      <!-- cabo desligado -->
+      <path d="M612 200c26 0 10 60 24 74" fill="none" stroke="#0b1550" stroke-width="0"/>
+      <text x="60" y="390" font-size="20" font-weight="600" fill="#0b1550">Contêiner temporário, com limites e sem acesso à rede</text>
+    </svg>
+  </div>
+  <div>
+    <h2>Codado</h2>
+    <p>Aplicação para praticar programação com quizzes, desafios e caça a bugs.</p>
+    <p>O desafio mais legal foi rodar com segurança o código que outra pessoa escreve. Cada envio abre um contêiner Docker isolado, passa pelos testes e devolve o resultado.</p>
+    <p class="usa">Go, PostgreSQL, Docker, React, TypeScript</p>
+    <div class="acts"><a class="btn full" href="https://github.com/VitorAngelozi/CODADO">Ver o código</a></div>
+  </div>
+</div></section>
+
+<style>
+.jogos{background:#ff5a36;color:#16105c;--b:#16105c}
+.jogos img{border-radius:6px}
+.mais{padding-top:clamp(48px,6vw,80px)}
+.lista{margin-top:26px;border-top:2px solid var(--ink)}
+.lista li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 112px;gap:6px 28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.lista a{font-weight:600;padding:8px 0}
+@media(max-width:820px){.lista li{grid-template-columns:minmax(0,1fr)}.lista a{justify-self:start}}
+</style>
+<section class="band jogos" id="jogos"><div class="in dois">
+  <div>
+    <h2>Angelozi Jogos</h2>
+    <p>Jogos para a galera reunida. O primeiro é o Impostor: todo mundo sabe a palavra, menos um. De 3 a 20 pessoas.</p>
+    <p class="usa">TypeScript, GitHub Pages</p>
+    <div class="acts"><a class="btn full" href="https://vitorangelozi.github.io/angelozi-games/">Jogar Impostor</a><a class="btn" href="https://github.com/VitorAngelozi/angelozi-games">Ver o código</a></div>
+  </div>
+  <img src="img/angelozi-jogos.jpg" width="1389" height="868" loading="lazy" alt="Página do Angelozi Jogos, com o jogo Impostor em destaque">
+</div></section>
+
+<section class="band mais"><div class="in">
+  <h2>Outros trabalhos</h2>
+  <ul class="lista">
+    <li><h3>Gestão de espaços</h3><p>Meu primeiro freelance: salas, cursos e semestres letivos, com exportação para Excel. Python e Django.</p></li>
+    <li><h3>Busca de IP e DNS</h3><p>Ferramenta de linha de comando em Go que encontra os IPs e os servidores DNS de um endereço.</p><a href="https://github.com/VitorAngelozi/Golang_IP_DNS">Ver o código</a></li>
+    <li><h3>AI Skills</h3><p>Coleção de instruções que escrevo para reutilizar no Claude e no Codex.</p><a href="https://github.com/VitorAngelozi/ai-skills">Ver o código</a></li>
+  </ul>
+</div></section>
+
+<style>
+.exp{background:#eef1ff}
+.noventa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:center;margin-top:34px;background:var(--ipe);border-radius:18px;padding:clamp(22px,3.4vw,40px)}
+.noventa strong{font:800 clamp(76px,11vw,144px)/.85 Gabarito,sans-serif;letter-spacing:-.05em}
+.barra{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;font-weight:600}
+.barra i{display:block;height:26px;background:var(--noite);border-radius:5px}
+.linha{margin-top:20px}
+.linha li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 32px;padding:30px 0;border-bottom:1px solid #c5cdf0}
+.linha li:last-child{border:0;padding-bottom:0}
+.linha time{font-weight:600;color:var(--arara)}
+.linha .onde{color:var(--soft);margin-top:4px}
+.linha p+p,.linha .onde+p{margin-top:10px}
+@media(max-width:700px){.linha li,.noventa{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exp" id="experiencia"><div class="in">
+  <h2>Experiência</h2>
+  <div class="noventa">
+    <strong>90%</strong>
+    <div>
+      <p><b>menos tempo de avaliação.</b> Em uma plataforma SaaS multi-tenant, automatizei avaliações de qualidade que antes eram feitas à mão.</p>
+      <div class="barra"><span>Antes</span><i style="width:100%"></i></div>
+      <div class="barra"><span>Agora</span><i style="width:10%"></i></div>
+    </div>
+  </div>
+  <ol class="linha" style="list-style:none;padding:0">
+    <li><time>Jun. 2026 até hoje</time><div><h3>Desenvolvedor júnior</h3><p class="onde">Nabarrete &amp; Ferro Advogados Associados</p>
+      <p>Desenvolvo um agente de IA em Python com RAG, tool calling e Pydantic, integrado ao back-end em Laravel. Ele responde perguntas em linguagem natural com base nos dados do sistema.</p>
+      <p>Também cuido de APIs REST, integrações, automações, testes, deploy e servidores Linux.</p></div></li>
+    <li><time>Mar. a jun. 2026</time><div><h3>Estagiário de desenvolvimento</h3><p class="onde">Nabarrete &amp; Ferro Advogados Associados</p>
+      <p>Novas funcionalidades em sistemas internos com React, Next.js e Node.js, e automações em Python com Selenium. Fui efetivado depois de 4 meses.</p></div></li>
+    <li><time>Fev. 2025 a jun. 2026</time><div><h3>Técnico de TI</h3><p class="onde">Faculdade Insted</p>
+      <p>Integração com a API acadêmica em Python, Django e PostgreSQL, com relatórios gerenciais. Criei também o sistema de reserva de salas, que reduziu erros de alocação.</p></div></li>
+  </ol>
+</div></section>
+
+<style>
+.saber{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px clamp(32px,6vw,88px)}
+.saber h2{font-size:clamp(28px,3.4vw,38px)}
+.saber dl{margin:24px 0 0}
+.saber dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.saber dt{font-weight:600}.saber dd{margin:0}
+.saber li{padding:14px 0;border-top:1px solid var(--line)}
+.saber ul{margin-top:24px}.saber li b{display:block;font-weight:600}
+@media(max-width:820px){.saber{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.saber dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="stack"><div class="in saber">
+  <div><h2>Com o que trabalho</h2><dl>
+    <div><dt>Back-end</dt><dd>PHP, Laravel, Python, Django, APIs REST, PHPUnit</dd></div>
+    <div><dt>IA</dt><dd>Integração com LLMs, agentes, RAG, tool calling, Pydantic, Ollama</dd></div>
+    <div><dt>Banco de dados</dt><dd>PostgreSQL, MySQL, SQL</dd></div>
+    <div><dt>Infraestrutura</dt><dd>Docker, Linux, deploy em nuvem, SSH, Git</dd></div>
+    <div><dt>Já usei</dt><dd>Go, JavaScript, TypeScript, React, Next.js, Node.js, Selenium</dd></div>
+  </dl></div>
+  <div><h2>Formação</h2><ul>
+    <li><b>Tecnologia da Informação</b>UFMS, concluído em 2026</li>
+    <li><b>Curso Completo de System Design</b>Augusto Galego, 20 horas, 2026</li>
+    <li><b>Curso de Banco de Dados</b>Prof Javanauta, SQL e NoSQL</li>
+  </ul></div>
+</div></section>
+</main>
+
+<style>
+.fim{background:var(--arara);color:#fff;--b:var(--ipe);--t:var(--noite);position:relative;overflow:hidden}
+.fim h2{max-width:14ch;font-size:clamp(36px,5.6vw,64px)}
+.fim .mail{display:inline-block;margin-top:22px;font:700 clamp(20px,3vw,32px)/1.2 Gabarito,sans-serif;overflow-wrap:anywhere}
+.fim footer{margin-top:clamp(48px,7vw,88px);font-size:15.5px;color:#d5dcff}
+.penas{position:absolute;right:max(3vw,0px);top:-30px;width:min(34vw,400px);height:auto}
+.fim .in{position:relative}
+@media(max-width:700px){.penas{display:none}}
+</style>
+<section class="band fim" id="contato">
+  <svg class="penas" viewBox="0 0 400 520" aria-hidden="true"><path d="M250 0C330 140 340 340 300 510C250 400 200 180 210 0Z" fill="#1127a0"/><path d="M170 0C240 130 250 300 214 450C160 350 120 160 130 0Z" fill="#4a68f5"/><path d="M90 0C150 100 160 240 130 360C84 280 50 130 56 0Z" fill="#ffcb14"/><path d="M262 20C290 170 306 330 300 500M182 20C206 150 220 300 214 440M100 20C124 120 134 240 130 350" fill="none" stroke="#0b1550" stroke-width="3" opacity=".45"/></svg>
+  <div class="in">
+    <h2>Vamos conversar?</h2>
+    <a class="mail" id="mail" href="mailto:vitorangelozi2013@gmail.com">vitorangelozi2013@gmail.com</a>
+    <div class="acts">
+      <button class="btn full" id="copiar" type="button">Copiar e-mail</button>
+      <a class="btn" href="https://www.linkedin.com/in/vitorangelozi/">LinkedIn</a>
+      <a class="btn" href="https://github.com/VitorAngelozi">GitHub</a>
+    </div>
+    <footer><p>A arara-azul é uma homenagem ao Pantanal, aqui do lado.</p></footer>
+  </div>
+</section>
+
+<script>
+{
+  // Lista fechada: a arara só pode responder com o que está aqui.
+  const FERRAMENTAS = [
+    { p: 'O que o Vitor faz?', t: 'ver_resumo',
+      r: 'Back-end com Laravel e Python, do banco de dados ao servidor. Hoje ele é desenvolvedor júnior e cuida de um sistema SaaS multi-tenant.' },
+    { p: 'Ele trabalha com IA?', t: 'ver_ia',
+      r: 'Sim. No trabalho, desenvolve um agente com RAG e tool calling. Em casa, criou o Angelozi, que consulta o servidor dele por SSH.',
+      a: [['Ver o agente', '#agente']] },
+    { p: 'Qual projeto vejo primeiro?', t: 'abrir_grao',
+      r: 'O Grão, que está no ar. Essa ferramenta abre outro site, então preciso da sua confirmação. Posso abrir?',
+      a: [['Sim, abrir', 'https://graoestudos.com.br'], ['Não', null]] },
+    { p: 'Como falo com ele?', t: 'ver_contato',
+      r: 'Por e-mail ou LinkedIn. Está tudo no fim da página.',
+      a: [['Ir para o contato', '#contato']] }
+  ];
+  const $ = id => document.getElementById(id);
+  const resp = $('resp'), perg = $('perg'), ave = $('ave');
+
+  const el = (tag, texto, classe) => {
+    const e = document.createElement(tag);
+    if (texto) e.textContent = texto;
+    if (classe) e.className = classe;
+    return e;
+  };
+  const falar = () => {
+    ave.classList.remove('falando');
+    void ave.offsetWidth; // reinicia a animação do bico
+    ave.classList.add('falando');
+  };
+  const responder = f => {
+    const tool = el('p', 'Ferramenta escolhida: ', 'tool');
+    tool.append(el('code', f.t));
+    resp.replaceChildren(tool, el('p', f.r));
+    if (f.a) {
+      const acts = el('div', '', 'acts');
+      f.a.forEach(([nome, link], i) => {
+        const b = el(link ? 'a' : 'button', nome, i ? 'btn' : 'btn full');
+        if (link) b.href = link;
+        else b.onclick = () => { resp.replaceChildren(el('p', 'Tudo bem, não abri nada. Sem o seu sim, eu não executo.')); traduzir(resp); falar(); };
+        acts.append(b);
+      });
+      resp.append(acts);
+    }
+    traduzir(resp);
+    falar();
+  };
+  FERRAMENTAS.forEach(f => {
+    const b = el('button', f.p);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      for (const o of perg.children) o.setAttribute('aria-pressed', o === b);
+      responder(f);
+    };
+    perg.append(b);
+  });
+
+  // Inglês: cada texto em português aponta para a tradução. Mudou o texto na página, mude a chave aqui.
+  const EN = {
+    'View in English': 'Ver em português',
+    'Principal': 'Main',
+    'Projetos': 'Projects',
+    'Experiência': 'Experience',
+    'Contato': 'Contact',
+    'Desenvolvedor back-end em Campo Grande, MS. Construo sistemas em Laravel e Python, coloco no ar e agora desenvolvo agentes de IA que trabalham dentro deles.': 'Back-end developer in Campo Grande, Brazil. I build systems with Laravel and Python, ship them, and now develop AI agents that work inside them.',
+    'Oi! Eu respondo pelo Vitor. Escolha uma pergunta aqui embaixo.': 'Hi! I answer for Vitor. Pick a question below.',
+    'Só sei usar quatro ferramentas, mas uso direitinho.': 'I only know four tools, but I use them well.',
+    'Perguntas para a arara': 'Questions for the macaw',
+    'A arara não é uma IA: ela escolhe entre respostas prontas. É a mesma regra do meu agente de verdade, que só pode usar': 'The macaw is not an AI: it picks from ready-made answers. My real agent follows the same rule and can only use',
+    'ferramentas de uma lista fechada': 'tools from a closed list',
+    'Ilustração de uma arara-azul de perfil, olhando para o texto': 'Illustration of a hyacinth macaw in profile, looking at the text',
+    'O que o Vitor faz?': 'What does Vitor do?',
+    'Ele trabalha com IA?': 'Does he work with AI?',
+    'Qual projeto vejo primeiro?': 'Which project should I see first?',
+    'Como falo com ele?': 'How do I reach him?',
+    'Ferramenta escolhida:': 'Tool chosen:',
+    'ver_resumo': 'get_summary',
+    'ver_ia': 'get_ai_work',
+    'abrir_grao': 'open_grao',
+    'ver_contato': 'get_contact',
+    'Back-end com Laravel e Python, do banco de dados ao servidor. Hoje ele é desenvolvedor júnior e cuida de um sistema SaaS multi-tenant.': 'Back-end with Laravel and Python, from the database to the server. He is currently a junior developer and looks after a multi-tenant SaaS system.',
+    'Sim. No trabalho, desenvolve um agente com RAG e tool calling. Em casa, criou o Angelozi, que consulta o servidor dele por SSH.': 'Yes. At work, he is developing an agent with RAG and tool calling. At home, he built Angelozi, which checks his server over SSH.',
+    'O Grão, que está no ar. Essa ferramenta abre outro site, então preciso da sua confirmação. Posso abrir?': 'Grão, which is live. This tool opens another site, so I need your confirmation. May I open it?',
+    'Por e-mail ou LinkedIn. Está tudo no fim da página.': 'By email or LinkedIn. It is all at the bottom of the page.',
+    'Ver o agente': 'See the agent',
+    'Sim, abrir': 'Yes, open it',
+    'Não': 'No',
+    'Ir para o contato': 'Go to contact',
+    'Tudo bem, não abri nada. Sem o seu sim, eu não executo.': 'No problem, I opened nothing. Without your yes, I don’t run it.',
+    'Projetos que dá pra abrir e testar': 'Projects you can open and try',
+    'Produtos que criei do zero, do banco de dados ao servidor. Os links levam ao site no ar ou ao código.': 'Products I built from scratch, from the database to the server. The links go to the live site or the code.',
+    'Plataforma gratuita para organizar e cronometrar os estudos. Comecei porque queria ter num lugar só o que me faltava na hora de estudar, e ela cresceu conforme eu usava.': 'A free platform for organizing and timing your studies. I started it because I wanted everything I was missing while studying in one place, and it grew as I used it.',
+    'É multi-tenant, roda em um servidor Linux que eu mesmo administro e dá pra conhecer as telas antes de criar conta.': 'It is multi-tenant, runs on a Linux server I manage myself, and lets you look around before creating an account.',
+    'Abrir o Grão': 'Open Grão',
+    'Jogar Degraus': 'Play Degraus',
+    'Tela inicial do Grão, com cronômetro, meta do dia e mapa anual de estudos': 'Grão home screen, with a timer, daily goal and yearly study map',
+    'Tela do jogo Degraus, com a conta 7 mais 5': 'Degraus game screen, showing the sum 7 plus 5',
+    'Cronômetro por matéria': 'Timer for each subject',
+    'Soma o tempo do dia, da semana, do mês e do ano, com meta diária.': 'Adds up your time by day, week, month and year, with a daily goal.',
+    'Mapa anual': 'Yearly map',
+    'Cada dia do ano é um quadrado, mais escuro quanto mais você estudou.': 'Each day of the year is a square that gets darker the more you studied.',
+    'Cronograma': 'Schedule',
+    'A semana inteira planejada por horário, junto das datas importantes.': 'Your whole week planned by the hour, alongside important dates.',
+    'Estante de livros': 'Bookshelf',
+    'Guarda a página em que você parou e a meta de leitura. A nota vai em grãos.': 'Keeps the page you stopped at and your reading goal. Books are rated in beans.',
+    'Jogo de cálculo mental que fica mais difícil a cada acerto. Tem X1 contra outra pessoa.': 'A mental math game that gets harder with every right answer. You can also play one-on-one.',
+    'Mesas': 'Study tables',
+    'Salas virtuais para estudar junto e ver quem está estudando agora.': 'Virtual rooms for studying together and seeing who is studying now.',
+    'Angelozi, o agente que cuida do servidor': 'Angelozi, the agent that looks after my server',
+    'Pergunto em português e ele consulta a minha VPS por SSH. O modelo de linguagem roda no meu próprio computador, com Ollama.': 'I ask in Portuguese and it checks my VPS over SSH. The language model runs on my own computer, with Ollama.',
+    'Escrevi o ciclo do agente sem framework, para cada etapa ficar visível: o que a IA pediu, o que rodou e o que voltou.': 'I wrote the agent loop without a framework, so every step stays visible: what the AI asked for, what ran and what came back.',
+    'Ver o código': 'View the code',
+    'Eu': 'Me',
+    'Quanto de memória livre tem o servidor?': 'How much free memory does the server have?',
+    'IA pediu': 'AI asked',
+    'Python rodou': 'Python ran',
+    'O servidor tem 1.4 GiB de memória disponível.': 'The server has 1.4 GiB of memory available.',
+    'Pergunta': 'Question',
+    'Chega em português, do jeito que eu falo.': 'It arrives in Portuguese, the way I speak.',
+    'A IA escolhe': 'The AI chooses',
+    'Ela indica uma ferramenta da lista. Nunca escreve comandos.': 'It names a tool from the list. It never writes commands.',
+    'O Python confere': 'Python checks',
+    'Só roda o que está na lista. Antes de mudar algo no servidor, pede a minha confirmação.': 'Only what is on the list runs. Before changing anything on the server, it asks me to confirm.',
+    'O servidor executa': 'The server runs it',
+    'Com usuário próprio, sem acesso de administrador.': 'With its own user, without admin access.',
+    'o resultado volta para a IA responder': 'the result goes back for the AI to answer',
+    'Contêiner Docker aberto: dentro, o código do usuário; nas paredes, os limites de CPU, memória e tempo, sem acesso à rede': 'Open Docker container: the user’s code inside, with CPU, memory and time limits and no network access',
+    'solucao.py': 'solution.py',
+    'Memória': 'Memory',
+    'Tempo': 'Time',
+    'Contêiner temporário, com limites e sem acesso à rede': 'Temporary container, with limits and no network access',
+    'Aplicação para praticar programação com quizzes, desafios e caça a bugs.': 'An app for practicing programming with quizzes, challenges and bug hunts.',
+    'O desafio mais legal foi rodar com segurança o código que outra pessoa escreve. Cada envio abre um contêiner Docker isolado, passa pelos testes e devolve o resultado.': 'The most interesting challenge was safely running code written by someone else. Each submission opens an isolated Docker container, goes through the tests and returns the result.',
+    'Jogos para a galera reunida. O primeiro é o Impostor: todo mundo sabe a palavra, menos um. De 3 a 20 pessoas.': 'Games for groups of friends. The first is Impostor: everyone knows the word except one person. For 3 to 20 people.',
+    'Jogar Impostor': 'Play Impostor',
+    'Página do Angelozi Jogos, com o jogo Impostor em destaque': 'Angelozi Jogos page, featuring the Impostor game',
+    'Outros trabalhos': 'Other work',
+    'Gestão de espaços': 'Room management',
+    'Meu primeiro freelance: salas, cursos e semestres letivos, com exportação para Excel. Python e Django.': 'My first freelance job: rooms, courses and academic terms, with Excel export. Python and Django.',
+    'Busca de IP e DNS': 'IP and DNS lookup',
+    'Ferramenta de linha de comando em Go que encontra os IPs e os servidores DNS de um endereço.': 'A command-line tool in Go that finds the IPs and DNS servers of an address.',
+    'Coleção de instruções que escrevo para reutilizar no Claude e no Codex.': 'A collection of instructions I write to reuse in Claude and Codex.',
+    'menos tempo de avaliação.': 'less evaluation time.',
+    'Em uma plataforma SaaS multi-tenant, automatizei avaliações de qualidade que antes eram feitas à mão.': 'On a multi-tenant SaaS platform, I automated quality evaluations that used to be done by hand.',
+    'Antes': 'Before',
+    'Agora': 'Now',
+    'Jun. 2026 até hoje': 'Jun 2026 to present',
+    'Desenvolvedor júnior': 'Junior Software Developer',
+    'Desenvolvo um agente de IA em Python com RAG, tool calling e Pydantic, integrado ao back-end em Laravel. Ele responde perguntas em linguagem natural com base nos dados do sistema.': 'I am developing an AI agent in Python with RAG, tool calling and Pydantic, integrated with the Laravel back-end. It answers natural-language questions based on the system’s data.',
+    'Também cuido de APIs REST, integrações, automações, testes, deploy e servidores Linux.': 'I also handle REST APIs, integrations, automation, testing, deployment and Linux servers.',
+    'Mar. a jun. 2026': 'Mar to Jun 2026',
+    'Estagiário de desenvolvimento': 'Software Development Intern',
+    'Novas funcionalidades em sistemas internos com React, Next.js e Node.js, e automações em Python com Selenium. Fui efetivado depois de 4 meses.': 'New features for internal systems with React, Next.js and Node.js, and Python automation with Selenium. I was hired permanently after 4 months.',
+    'Fev. 2025 a jun. 2026': 'Feb 2025 to Jun 2026',
+    'Técnico de TI': 'IT Technician',
+    'Integração com a API acadêmica em Python, Django e PostgreSQL, com relatórios gerenciais. Criei também o sistema de reserva de salas, que reduziu erros de alocação.': 'Integration with the academic API in Python, Django and PostgreSQL, with management reports. I also built the room booking system, which reduced allocation errors.',
+    'Com o que trabalho': 'What I work with',
+    'PHP, Laravel, Python, Django, APIs REST, PHPUnit': 'PHP, Laravel, Python, Django, REST APIs, PHPUnit',
+    'IA': 'AI',
+    'Integração com LLMs, agentes, RAG, tool calling, Pydantic, Ollama': 'LLM integration, agents, RAG, tool calling, Pydantic, Ollama',
+    'Banco de dados': 'Databases',
+    'Infraestrutura': 'Infrastructure',
+    'Docker, Linux, deploy em nuvem, SSH, Git': 'Docker, Linux, cloud deployment, SSH, Git',
+    'Já usei': 'Have used',
+    'Formação': 'Education',
+    'Tecnologia da Informação': 'Information Technology',
+    'UFMS, concluído em 2026': 'UFMS, completed in 2026',
+    'Curso Completo de System Design': 'Complete System Design Course',
+    'Augusto Galego, 20 horas, 2026': 'Augusto Galego, 20 hours, 2026',
+    'Curso de Banco de Dados': 'Database Course',
+    'Prof Javanauta, SQL e NoSQL': 'Prof Javanauta, SQL and NoSQL',
+    'Vamos conversar?': 'Shall we talk?',
+    'Copiar e-mail': 'Copy email',
+    'E-mail copiado': 'Email copied',
+    'Selecionado, é só copiar': 'Selected, ready to copy',
+    'A arara-azul é uma homenagem ao Pantanal, aqui do lado.': 'The hyacinth macaw is a tribute to the Pantanal, right next door.'
+  };
+  let ingles = false;
+  const originais = new WeakMap(); // guarda o português de cada texto e atributo
+  const versao = s => {
+    const limpo = s.replace(/\s+/g, ' ').trim();
+    if (!ingles || !Object.hasOwn(EN, limpo)) return s;
+    return s.match(/^\s*/)[0] + EN[limpo] + s.match(/\s*$/)[0];
+  };
+  function traduzir(raiz) {
+    const nos = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    while (nos.nextNode()) {
+      const n = nos.currentNode;
+      if (!n.data.trim() || /^(script|style)$/i.test(n.parentNode.nodeName)) continue;
+      if (!originais.has(n)) originais.set(n, n.data);
+      const novo = versao(originais.get(n));
+      if (n.data !== novo) n.data = novo;
+    }
+    raiz.querySelectorAll('[alt],[aria-label],[title]').forEach(e => {
+      if (!originais.has(e)) originais.set(e, ['alt', 'aria-label', 'title'].filter(a => e.hasAttribute(a)).map(a => [a, e.getAttribute(a)]));
+      originais.get(e).forEach(([a, v]) => e.setAttribute(a, versao(v)));
+    });
+  }
+  const usarIdioma = en => {
+    ingles = en;
+    document.documentElement.lang = en ? 'en' : 'pt-BR';
+    traduzir(document.body);
+  };
+  $('idioma').onclick = () => {
+    usarIdioma(!ingles);
+    try { localStorage.setItem('idioma', ingles ? 'en' : 'pt'); } catch {}
+  };
+  try { if (localStorage.getItem('idioma') === 'en') usarIdioma(true); } catch {}
+
+  // O olho acompanha o ponteiro.
+  const pupila = $('pupila');
+  addEventListener('pointermove', e => {
+    const r = ave.getBoundingClientRect();
+    const x = e.clientX - (r.left + r.width * .48), y = e.clientY - (r.top + r.height * .28);
+    const d = Math.hypot(x, y) || 1;
+    pupila.setAttribute('transform', `translate(${(x / d * 7 + 6).toFixed(1)} ${(y / d * 7 + 5).toFixed(1)})`);
+  }, { passive: true });
+
+  $('copiar').onclick = async e => {
+    const b = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText($('mail').textContent);
+      b.textContent = 'E-mail copiado'; traduzir(b);
+    } catch {
+      getSelection().selectAllChildren($('mail'));
+      b.textContent = 'Selecionado, é só copiar'; traduzir(b);
+    }
+    setTimeout(() => { b.textContent = 'Copiar e-mail'; traduzir(b); }, 2500);
+  };
+}
+</script>
+</body>
+</html>
